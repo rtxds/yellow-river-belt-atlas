@@ -1,0 +1,233 @@
+{
+ "generated_at": "2026-11-27T20:40:06",
+ "reach": {
+  "name": "黄河下游 桃花峪—东明段",
+  "lon": [
+   113.19,
+   114.91
+  ],
+  "lat": [
+   34.85,
+   35.21
+  ],
+  "crs": "EPSG:32650"
+ },
+ "periods": [
+  {
+   "date": "2024-01-07",
+   "area_km2": 223.9,
+   "gross_km2": 223.9,
+   "envelope_ratio": 0.854,
+   "iou_prev": null,
+   "parts": 15
+  },
+  {
+   "date": "2024-02-11",
+   "area_km2": 221.8,
+   "gross_km2": 221.8,
+   "envelope_ratio": 0.846,
+   "iou_prev": 0.914,
+   "parts": 15
+  },
+  {
+   "date": "2024-03-07",
+   "area_km2": 222.6,
+   "gross_km2": 222.6,
+   "envelope_ratio": 0.849,
+   "iou_prev": 0.917,
+   "parts": 12
+  },
+  {
+   "date": "2024-04-26",
+   "area_km2": 226.8,
+   "gross_km2": 226.8,
+   "envelope_ratio": 0.865,
+   "iou_prev": 0.932,
+   "parts": 6
+  },
+  {
+   "date": "2024-05-16",
+   "area_km2": 219.5,
+   "gross_km2": 219.5,
+   "envelope_ratio": 0.837,
+   "iou_prev": 0.939,
+   "parts": 9
+  },
+  {
+   "date": "2024-06-15",
+   "area_km2": 213.5,
+   "gross_km2": 213.5,
+   "envelope_ratio": 0.814,
+   "iou_prev": 0.947,
+   "parts": 9
+  },
+  {
+   "date": "2024-06-25",
+   "area_km2": 243.7,
+   "gross_km2": 243.7,
+   "envelope_ratio": 0.929,
+   "iou_prev": 0.868,
+   "parts": 5
+  },
+  {
+   "date": "2024-09-23",
+   "area_km2": 228.7,
+   "gross_km2": 228.7,
+   "envelope_ratio": 0.872,
+   "iou_prev": 0.879,
+   "parts": 7
+  },
+  {
+   "date": "2024-10-23",
+   "area_km2": 212.2,
+   "gross_km2": 212.2,
+   "envelope_ratio": 0.809,
+   "iou_prev": 0.896,
+   "parts": 15
+  },
+  {
+   "date": "2024-11-27",
+   "area_km2": 230.2,
+   "gross_km2": 230.2,
+   "envelope_ratio": 0.878,
+   "iou_prev": 0.89,
+   "parts": 8
+  },
+  {
+   "date": "2024-12-17",
+   "area_km2": 221.4,
+   "gross_km2": 221.4,
+   "envelope_ratio": 0.844,
+   "iou_prev": 0.924,
+   "parts": 13
+  }
+ ],
+ "summary": {
+  "n_periods": 11,
+  "n_scenes": 22,
+  "first": "2024-01-07",
+  "last": "2024-12-17",
+  "envelope_km2": 262.2,
+  "envelope_gross_km2": 262.2,
+  "area_min": 212.2,
+  "area_max": 243.7,
+  "area_mean": 224.0,
+  "flood_mean_km2": 228.6,
+  "dry_mean_km2": 224.3,
+  "mean_iou_adjacent": 0.911,
+  "area_spread_pct": 14.8,
+  "reach_km": 162.4,
+  "excluded": [
+   "2024-08-29 (云覆盖，未标注)"
+  ]
+ },
+ "accuracy": {
+  "sam2_windows": 126,
+  "sam2_windows_on_belt": 121,
+  "agreement_mean_on_belt": 0.9631,
+  "agreement_mean": 0.9509,
+  "agreement_min": 0.4482,
+  "share_ge_095": 0.714,
+  "histogram": [
+   {
+    "bin": "0.00",
+    "n": 0
+   },
+   {
+    "bin": "0.05",
+    "n": 0
+   },
+   {
+    "bin": "0.10",
+    "n": 0
+   },
+   {
+    "bin": "0.15",
+    "n": 0
+   },
+   {
+    "bin": "0.20",
+    "n": 0
+   },
+   {
+    "bin": "0.25",
+    "n": 0
+   },
+   {
+    "bin": "0.30",
+    "n": 0
+   },
+   {
+    "bin": "0.35",
+    "n": 0
+   },
+   {
+    "bin": "0.40",
+    "n": 1
+   },
+   {
+    "bin": "0.45",
+    "n": 0
+   },
+   {
+    "bin": "0.50",
+    "n": 0
+   },
+   {
+    "bin": "0.55",
+    "n": 0
+   },
+   {
+    "bin": "0.60",
+    "n": 1
+   },
+   {
+    "bin": "0.65",
+    "n": 1
+   },
+   {
+    "bin": "0.70",
+    "n": 1
+   },
+   {
+    "bin": "0.75",
+    "n": 0
+   },
+   {
+    "bin": "0.80",
+    "n": 1
+   },
+   {
+    "bin": "0.85",
+    "n": 2
+   },
+   {
+    "bin": "0.90",
+    "n": 29
+   },
+   {
+    "bin": "0.95",
+    "n": 90
+   }
+  ],
+  "temporal_mean_iou": 0.911,
+  "revision_case": {
+   "date": "2024-01-07",
+   "method": "SAM 2.1 / 局部负提示修订",
+   "auto_merged_km2": 223.86,
+   "manual_refined_km2": 205.75,
+   "delta_km2": -18.1,
+   "delta_pct": -8.09,
+   "iou": 0.8561,
+   "parts_manual": 374
+  },
+  "scene_revision_pair": {
+   "scene": "西幅 (UTM 49N)",
+   "from": "mask_1.gpkg",
+   "to": "mask_1_1.gpkg",
+   "before_km2": 137.82,
+   "after_km2": 147.67,
+   "iou": 0.8728
+  }
+ }
+}

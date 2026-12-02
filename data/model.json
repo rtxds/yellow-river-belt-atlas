@@ -1,0 +1,1722 @@
+{
+ "generated_at": "2026-11-27T21:21:04",
+ "question": "以人工矢量标注为真值，模型自动化标注的河道带精度有多高、哪些块不可信？",
+ "verdict": {
+  "usable_share": 0.8067,
+  "review_share": 0.1132,
+  "reject_share": 0.0801,
+  "fail_threshold": 0.1
+ },
+ "model": {
+  "name": "Exp B",
+  "backbone": "ResNet50（禁用 D-Block）",
+  "loss": "BCE + Dice + 4 级深监督 + 边缘损失",
+  "optimizer": "Adam",
+  "epochs_run": 94,
+  "epochs_planned": 100,
+  "best_epoch": 27,
+  "best_val_iou": 0.9003,
+  "patch": 512,
+  "stride": 384,
+  "overlap_px": 128,
+  "pixel_m": 2.5,
+  "tile_side_m": 1280.0,
+  "normalize": "像素值 / 11000",
+  "bands": 3,
+  "threshold": 0.5,
+  "weights": "models_cloud/best_model.pth"
+ },
+ "split": {
+  "seed": 42,
+  "n_train": 7811,
+  "n_val": 1723,
+  "val_tags": [
+   "20240426_49",
+   "20240426_50",
+   "20241023_49",
+   "20241023_50"
+  ],
+  "scheme": "按景留出：验证只取 20240426 / 20241023 东西两幅，训练取其余时相",
+  "source": "pack2024_fixed/manifest.json"
+ },
+ "headline": {
+  "global_iou": 0.8971,
+  "global_dice": 0.9458,
+  "precision": 0.9436,
+  "recall": 0.948,
+  "f1": 0.9458,
+  "accuracy": 0.9604,
+  "specificity": 0.9675,
+  "mean_iou": 0.8653,
+  "median_iou": 0.9595,
+  "std_iou": 0.2137,
+  "ci95": [
+   0.8552,
+   0.8754
+  ],
+  "share_gt_05": 0.9199,
+  "fail_tiles": 37,
+  "zero_tiles": 11,
+  "low_tiles": 138,
+  "n_val": 1723
+ },
+ "per_tile": {
+  "iou": {
+   "mean": 0.8653,
+   "median": 0.9595,
+   "std": 0.2137,
+   "p5": 0.321,
+   "p95": 0.9946,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "dice": {
+   "mean": 0.9071,
+   "median": 0.9793,
+   "std": 0.1837,
+   "p5": 0.4859,
+   "p95": 0.9973,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "hd95": {
+   "mean": 50.5347,
+   "median": 7.2111,
+   "std": 94.3855,
+   "p5": 2.0,
+   "p95": 216.9522,
+   "min": 0.0,
+   "max": 685.1868
+  },
+  "assd": {
+   "mean": 14.5826,
+   "median": 1.9942,
+   "std": 45.9534,
+   "p5": 0.4128,
+   "p95": 57.1445,
+   "min": 0.0,
+   "max": 512.0
+  },
+  "bf": {
+   "mean": 0.8331,
+   "median": 0.9148,
+   "std": 0.2022,
+   "p5": 0.4071,
+   "p95": 1.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "biou": {
+   "mean": 0.8653,
+   "median": 0.9595,
+   "std": 0.2137,
+   "p5": 0.321,
+   "p95": 0.9946,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "cldice": {
+   "mean": 0.8925,
+   "median": 0.9806,
+   "std": 0.2097,
+   "p5": 0.398,
+   "p95": 1.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "tprec": {
+   "mean": 0.8981,
+   "median": 0.9898,
+   "std": 0.2044,
+   "p5": 0.3814,
+   "p95": 1.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "tsens": {
+   "mean": 0.9415,
+   "median": 1.0,
+   "std": 0.1742,
+   "p5": 0.6437,
+   "p95": 1.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "cc_err": {
+   "mean": 0.4864,
+   "median": 0.0,
+   "std": 1.0568,
+   "p5": 0.0,
+   "p95": 3.0,
+   "min": 0.0,
+   "max": 9.0
+  },
+  "area_re": {
+   "mean": 0.4623,
+   "median": 0.0302,
+   "std": 4.5345,
+   "p5": 0.0013,
+   "p95": 0.9995,
+   "min": 0.0,
+   "max": 132.2543
+  },
+  "gt_ratio": {
+   "mean": 0.3648,
+   "median": 0.3257,
+   "std": 0.2921,
+   "p5": 0.0054,
+   "p95": 0.9086,
+   "min": 0.0,
+   "max": 1.0
+  }
+ },
+ "boundary": {
+  "hd95_mean_m": 126.3,
+  "hd95_median_m": 18.0,
+  "assd_mean_m": 36.5,
+  "bf_mean": 0.8331371545791626,
+  "bf_median": 0.9147676825523376,
+  "bf_theta_px": 5.43,
+  "bf_theta_m": 13.6,
+  "biou_mean": 0.8653423190116882
+ },
+ "topology": {
+  "cldice_mean": 0.89251309633255,
+  "cldice_median": 0.9806451797485352,
+  "tprec_mean": 0.8981141448020935,
+  "tsens_mean": 0.9414944052696228,
+  "cc_err_mean": 0.48636099696159363,
+  "cc_clean_share": 0.7243
+ },
+ "area": {
+  "area_re_mean": 0.4623156487941742,
+  "area_re_median": 0.03022293746471405,
+  "gt_ratio_mean": 0.3647972047328949
+ },
+ "by_scene": [
+  {
+   "tag": "20240426_49",
+   "date": "2024-04-26",
+   "zone": 49,
+   "n": 414,
+   "mean_iou": 0.8809,
+   "median_iou": 0.9717,
+   "min_iou": 0.0,
+   "fail": 15,
+   "share_gt_05": 0.9251,
+   "mean_area_re": 0.1183
+  },
+  {
+   "tag": "20240426_50",
+   "date": "2024-04-26",
+   "zone": 50,
+   "n": 453,
+   "mean_iou": 0.9162,
+   "median_iou": 0.9749,
+   "min_iou": 0.0,
+   "fail": 6,
+   "share_gt_05": 0.9713,
+   "mean_area_re": 0.2014
+  },
+  {
+   "tag": "20241023_49",
+   "date": "2024-10-23",
+   "zone": 49,
+   "n": 404,
+   "mean_iou": 0.8382,
+   "median_iou": 0.9451,
+   "min_iou": 0.0,
+   "fail": 9,
+   "share_gt_05": 0.8936,
+   "mean_area_re": 1.0204
+  },
+  {
+   "tag": "20241023_50",
+   "date": "2024-10-23",
+   "zone": 50,
+   "n": 452,
+   "mean_iou": 0.8245,
+   "median_iou": 0.9226,
+   "min_iou": 0.0,
+   "fail": 7,
+   "share_gt_05": 0.8872,
+   "mean_area_re": 0.5401
+  }
+ ],
+ "histogram": [
+  {
+   "bin": "0.00",
+   "n": 30
+  },
+  {
+   "bin": "0.05",
+   "n": 7
+  },
+  {
+   "bin": "0.10",
+   "n": 9
+  },
+  {
+   "bin": "0.15",
+   "n": 9
+  },
+  {
+   "bin": "0.20",
+   "n": 12
+  },
+  {
+   "bin": "0.25",
+   "n": 16
+  },
+  {
+   "bin": "0.30",
+   "n": 11
+  },
+  {
+   "bin": "0.35",
+   "n": 13
+  },
+  {
+   "bin": "0.40",
+   "n": 17
+  },
+  {
+   "bin": "0.45",
+   "n": 14
+  },
+  {
+   "bin": "0.50",
+   "n": 13
+  },
+  {
+   "bin": "0.55",
+   "n": 25
+  },
+  {
+   "bin": "0.60",
+   "n": 24
+  },
+  {
+   "bin": "0.65",
+   "n": 39
+  },
+  {
+   "bin": "0.70",
+   "n": 40
+  },
+  {
+   "bin": "0.75",
+   "n": 54
+  },
+  {
+   "bin": "0.80",
+   "n": 82
+  },
+  {
+   "bin": "0.85",
+   "n": 119
+  },
+  {
+   "bin": "0.90",
+   "n": 249
+  },
+  {
+   "bin": "0.95",
+   "n": 940
+  }
+ ],
+ "curve": [
+  {
+   "epoch": 1,
+   "train_loss": 1.7248,
+   "val_iou": 0.8597
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.0347,
+   "val_iou": 0.8752
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.6944,
+   "val_iou": 0.859
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.5169,
+   "val_iou": 0.8846
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.4061,
+   "val_iou": 0.8673
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.3231,
+   "val_iou": 0.8793
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.2923,
+   "val_iou": 0.8751
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.2505,
+   "val_iou": 0.8906
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.233,
+   "val_iou": 0.83
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.2326,
+   "val_iou": 0.8976
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.1987,
+   "val_iou": 0.8886
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.1852,
+   "val_iou": 0.8893
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.1617,
+   "val_iou": 0.8829
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.2006,
+   "val_iou": 0.8815
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.1638,
+   "val_iou": 0.8941
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.1557,
+   "val_iou": 0.8779
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.1332,
+   "val_iou": 0.8857
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.1435,
+   "val_iou": 0.8849
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.1885,
+   "val_iou": 0.8919
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.1321,
+   "val_iou": 0.891
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.1248,
+   "val_iou": 0.8862
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.1333,
+   "val_iou": 0.8841
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.1259,
+   "val_iou": 0.8877
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.1244,
+   "val_iou": 0.8745
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.127,
+   "val_iou": 0.8896
+  },
+  {
+   "epoch": 26,
+   "train_loss": 0.1116,
+   "val_iou": 0.8868
+  },
+  {
+   "epoch": 27,
+   "train_loss": 0.128,
+   "val_iou": 0.9003
+  },
+  {
+   "epoch": 28,
+   "train_loss": 0.1259,
+   "val_iou": 0.8791
+  },
+  {
+   "epoch": 29,
+   "train_loss": 0.1091,
+   "val_iou": 0.8918
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.0963,
+   "val_iou": 0.8932
+  },
+  {
+   "epoch": 31,
+   "train_loss": 0.096,
+   "val_iou": 0.8946
+  },
+  {
+   "epoch": 32,
+   "train_loss": 0.181,
+   "val_iou": 0.8885
+  },
+  {
+   "epoch": 33,
+   "train_loss": 0.0948,
+   "val_iou": 0.8949
+  },
+  {
+   "epoch": 34,
+   "train_loss": 0.0881,
+   "val_iou": 0.891
+  },
+  {
+   "epoch": 35,
+   "train_loss": 0.09,
+   "val_iou": 0.8917
+  },
+  {
+   "epoch": 36,
+   "train_loss": 0.0871,
+   "val_iou": 0.8952
+  },
+  {
+   "epoch": 37,
+   "train_loss": 0.0872,
+   "val_iou": 0.8878
+  },
+  {
+   "epoch": 38,
+   "train_loss": 0.1115,
+   "val_iou": 0.8807
+  },
+  {
+   "epoch": 39,
+   "train_loss": 0.0921,
+   "val_iou": 0.8981
+  },
+  {
+   "epoch": 40,
+   "train_loss": 0.0782,
+   "val_iou": 0.8976
+  },
+  {
+   "epoch": 41,
+   "train_loss": 0.0837,
+   "val_iou": 0.8881
+  },
+  {
+   "epoch": 42,
+   "train_loss": 0.0788,
+   "val_iou": 0.8793
+  },
+  {
+   "epoch": 43,
+   "train_loss": 0.0932,
+   "val_iou": 0.8899
+  },
+  {
+   "epoch": 44,
+   "train_loss": 0.0765,
+   "val_iou": 0.8959
+  },
+  {
+   "epoch": 45,
+   "train_loss": 0.0699,
+   "val_iou": 0.8956
+  },
+  {
+   "epoch": 46,
+   "train_loss": 0.0668,
+   "val_iou": 0.8933
+  },
+  {
+   "epoch": 47,
+   "train_loss": 0.0667,
+   "val_iou": 0.8937
+  },
+  {
+   "epoch": 48,
+   "train_loss": 0.0679,
+   "val_iou": 0.8955
+  },
+  {
+   "epoch": 49,
+   "train_loss": 0.1015,
+   "val_iou": 0.8896
+  },
+  {
+   "epoch": 50,
+   "train_loss": 0.0674,
+   "val_iou": 0.8952
+  },
+  {
+   "epoch": 51,
+   "train_loss": 0.0612,
+   "val_iou": 0.8936
+  },
+  {
+   "epoch": 52,
+   "train_loss": 0.0589,
+   "val_iou": 0.8966
+  },
+  {
+   "epoch": 53,
+   "train_loss": 0.0691,
+   "val_iou": 0.8909
+  },
+  {
+   "epoch": 54,
+   "train_loss": 0.0696,
+   "val_iou": 0.894
+  },
+  {
+   "epoch": 55,
+   "train_loss": 0.0597,
+   "val_iou": 0.898
+  },
+  {
+   "epoch": 56,
+   "train_loss": 0.0567,
+   "val_iou": 0.8965
+  },
+  {
+   "epoch": 57,
+   "train_loss": 0.0534,
+   "val_iou": 0.8963
+  },
+  {
+   "epoch": 58,
+   "train_loss": 0.0528,
+   "val_iou": 0.8944
+  },
+  {
+   "epoch": 59,
+   "train_loss": 0.0533,
+   "val_iou": 0.8951
+  },
+  {
+   "epoch": 60,
+   "train_loss": 0.0528,
+   "val_iou": 0.8936
+  },
+  {
+   "epoch": 61,
+   "train_loss": 0.0515,
+   "val_iou": 0.8916
+  },
+  {
+   "epoch": 62,
+   "train_loss": 0.0504,
+   "val_iou": 0.8962
+  },
+  {
+   "epoch": 63,
+   "train_loss": 0.0497,
+   "val_iou": 0.8932
+  },
+  {
+   "epoch": 64,
+   "train_loss": 0.0481,
+   "val_iou": 0.8933
+  },
+  {
+   "epoch": 65,
+   "train_loss": 0.0472,
+   "val_iou": 0.892
+  },
+  {
+   "epoch": 66,
+   "train_loss": 0.046,
+   "val_iou": 0.8926
+  },
+  {
+   "epoch": 67,
+   "train_loss": 0.0446,
+   "val_iou": 0.8952
+  },
+  {
+   "epoch": 68,
+   "train_loss": 0.0437,
+   "val_iou": 0.8981
+  },
+  {
+   "epoch": 69,
+   "train_loss": 0.0444,
+   "val_iou": 0.8941
+  },
+  {
+   "epoch": 70,
+   "train_loss": 0.041,
+   "val_iou": 0.8963
+  },
+  {
+   "epoch": 71,
+   "train_loss": 0.0398,
+   "val_iou": 0.8972
+  },
+  {
+   "epoch": 72,
+   "train_loss": 0.0392,
+   "val_iou": 0.895
+  },
+  {
+   "epoch": 73,
+   "train_loss": 0.0395,
+   "val_iou": 0.8919
+  },
+  {
+   "epoch": 74,
+   "train_loss": 0.0387,
+   "val_iou": 0.8972
+  },
+  {
+   "epoch": 75,
+   "train_loss": 0.0359,
+   "val_iou": 0.8959
+  },
+  {
+   "epoch": 76,
+   "train_loss": 0.0352,
+   "val_iou": 0.8952
+  },
+  {
+   "epoch": 77,
+   "train_loss": 0.0342,
+   "val_iou": 0.8962
+  },
+  {
+   "epoch": 78,
+   "train_loss": 0.0342,
+   "val_iou": 0.8939
+  },
+  {
+   "epoch": 79,
+   "train_loss": 0.0341,
+   "val_iou": 0.8991
+  },
+  {
+   "epoch": 80,
+   "train_loss": 0.0329,
+   "val_iou": 0.8973
+  },
+  {
+   "epoch": 81,
+   "train_loss": 0.0319,
+   "val_iou": 0.8947
+  },
+  {
+   "epoch": 82,
+   "train_loss": 0.0311,
+   "val_iou": 0.8957
+  },
+  {
+   "epoch": 83,
+   "train_loss": 0.0309,
+   "val_iou": 0.8917
+  },
+  {
+   "epoch": 84,
+   "train_loss": 0.0304,
+   "val_iou": 0.8952
+  },
+  {
+   "epoch": 85,
+   "train_loss": 0.0295,
+   "val_iou": 0.895
+  },
+  {
+   "epoch": 86,
+   "train_loss": 0.0293,
+   "val_iou": 0.8958
+  },
+  {
+   "epoch": 87,
+   "train_loss": 0.0286,
+   "val_iou": 0.8972
+  },
+  {
+   "epoch": 88,
+   "train_loss": 0.0282,
+   "val_iou": 0.8973
+  },
+  {
+   "epoch": 89,
+   "train_loss": 0.028,
+   "val_iou": 0.8955
+  },
+  {
+   "epoch": 90,
+   "train_loss": 0.0276,
+   "val_iou": 0.8967
+  },
+  {
+   "epoch": 91,
+   "train_loss": 0.0271,
+   "val_iou": 0.8977
+  },
+  {
+   "epoch": 92,
+   "train_loss": 0.027,
+   "val_iou": 0.8966
+  },
+  {
+   "epoch": 93,
+   "train_loss": 0.0267,
+   "val_iou": 0.8964
+  },
+  {
+   "epoch": 94,
+   "train_loss": 0.027,
+   "val_iou": 0.8963
+  }
+ ],
+ "failure": {
+  "n_fail_le_01": 37,
+  "n_zero": 11,
+  "n_low_lt_05": 138,
+  "threshold": 0.1,
+  "fail_sparse_share": 0.7568,
+  "fail_mean_gt_ratio": 0.0901,
+  "by_scene": {
+   "20240426_49": 15,
+   "20240426_50": 6,
+   "20241023_49": 9,
+   "20241023_50": 7
+  }
+ },
+ "report_baselines": [
+  {
+   "name": "segcode（原基线）",
+   "train": "1986 L5 → 2020 L8",
+   "n_train": null,
+   "global_iou": 0.678,
+   "mean_iou": 0.588,
+   "median_iou": 0.637,
+   "share_gt_05": 0.8,
+   "verified": false
+  },
+  {
+   "name": "VGG-19（早期）",
+   "train": "1986 L5 → 2020 L8",
+   "n_train": 229,
+   "global_iou": 0.585,
+   "mean_iou": null,
+   "median_iou": null,
+   "share_gt_05": null,
+   "verified": false
+  },
+  {
+   "name": "ResNet50（同源）",
+   "train": "1986 L5",
+   "n_train": 184,
+   "global_iou": 0.8619,
+   "mean_iou": 0.682,
+   "median_iou": 0.6839,
+   "share_gt_05": 0.867,
+   "verified": false
+  },
+  {
+   "name": "ResNet101 + D-Block",
+   "train": "1986 L5",
+   "n_train": 184,
+   "global_iou": 0.8759,
+   "mean_iou": 0.6883,
+   "median_iou": 0.696,
+   "share_gt_05": 0.867,
+   "verified": false
+  },
+  {
+   "name": "Exp A（报告口径）",
+   "train": "2024（2.5 m 超分）",
+   "n_train": 2000,
+   "global_iou": 0.8736,
+   "mean_iou": 0.8418,
+   "median_iou": 0.9451,
+   "precision": 0.9334,
+   "recall": 0.9317,
+   "f1": 0.9325,
+   "share_gt_05": 0.905,
+   "fail_tiles": 50,
+   "verified": false
+  },
+  {
+   "name": "Exp B（本站复核）",
+   "train": "2024（2.5 m 超分）",
+   "n_train": 7811,
+   "global_iou": 0.8971,
+   "mean_iou": 0.8653,
+   "median_iou": 0.9595,
+   "share_gt_05": 0.9199,
+   "verified": true
+  }
+ ],
+ "report_ablation": [
+  {
+   "metric": "全局 IoU",
+   "a": 0.8736,
+   "b": 0.8971
+  },
+  {
+   "metric": "平均单图 IoU",
+   "a": 0.8418,
+   "b": 0.8653
+  },
+  {
+   "metric": "中位单图 IoU",
+   "a": 0.9451,
+   "b": 0.9595
+  },
+  {
+   "metric": "Precision",
+   "a": 0.9334,
+   "b": 0.9436
+  },
+  {
+   "metric": "Recall",
+   "a": 0.9317,
+   "b": 0.948
+  },
+  {
+   "metric": "F1",
+   "a": 0.9325,
+   "b": 0.9458
+  },
+  {
+   "metric": "IoU>0.5 占比",
+   "a": 0.905,
+   "b": 0.9199
+  },
+  {
+   "metric": "完全失败块",
+   "a": 50,
+   "b": 37,
+   "lower_better": true
+  }
+ ],
+ "reconciliation": [
+  {
+   "item": "Exp B 全局 IoU",
+   "report": 0.8971,
+   "recomputed": 0.8971,
+   "status": "ok",
+   "note": "像素累加口径，1723 块"
+  },
+  {
+   "item": "Exp B 平均单图 IoU",
+   "report": 0.8653,
+   "recomputed": 0.8653,
+   "status": "ok",
+   "note": "与 per_image_metrics.npz 偏差 0.0"
+  },
+  {
+   "item": "Exp B 完全失败块",
+   "report": 37,
+   "recomputed": 37,
+   "status": "ok",
+   "note": "口径为 IoU≤0.1；其中 IoU=0 的 11 块，IoU<0.5 的 138 块，三者不可混称"
+  },
+  {
+   "item": "分时相块数与均值",
+   "report": "414/453/404/452",
+   "recomputed": "414/453/404/452",
+   "status": "ok",
+   "note": "四景均值逐一复现 eval_B_result.txt"
+  },
+  {
+   "item": "块地理定位",
+   "report": null,
+   "recomputed": 0.9978,
+   "status": "ok",
+   "note": "GT 多边形与训练矢量裁剪的 IoU 下限"
+  },
+  {
+   "item": "Exp A 全局 IoU",
+   "report": 0.8736,
+   "recomputed": 0.5216,
+   "status": "mismatch",
+   "note": "val_probs.npz 的 A 由 models_2024/best_model.pth 推理得到（见 ensemble_test.py 的 WA），与报告 Exp A 不是同一次运行；本站不展示该数组，Exp A 行仅标注为报告口径"
+  }
+ ],
+ "cases": [
+  {
+   "case": 0,
+   "id": 289,
+   "tile": "20240426_49_35_5",
+   "tag": "20240426_49",
+   "category": "完全失败",
+   "note": "20240426_49 前景最多却 IoU<0.1",
+   "iou": 0.067,
+   "dice": 0.1256,
+   "bf": 0.2645,
+   "cldice": 0.0134,
+   "tprec": 1.0,
+   "tsens": 0.0068,
+   "cc_err": 1,
+   "area_re": 0.9329,
+   "gt_ratio": 0.7604,
+   "hd95_m": 937.2,
+   "assd_m": 315.9
+  },
+  {
+   "case": 1,
+   "id": 1227,
+   "tile": "20241023_49_38_59",
+   "tag": "20241023_49",
+   "category": "完全失败",
+   "note": "20241023_49 前景最多却 IoU<0.1",
+   "iou": 0.0187,
+   "dice": 0.0368,
+   "bf": 0.2107,
+   "cldice": 0.0,
+   "tprec": 1.0,
+   "tsens": 0.0,
+   "cc_err": 1,
+   "area_re": 0.9811,
+   "gt_ratio": 0.9938,
+   "hd95_m": 1394.8,
+   "assd_m": 556.5
+  },
+  {
+   "case": 2,
+   "id": 892,
+   "tile": "20241023_49_28_23",
+   "tag": "20241023_49",
+   "category": "拓扑断裂",
+   "note": "连通分量误差 8，clDice 0.660",
+   "iou": 0.6895,
+   "dice": 0.8162,
+   "bf": 0.411,
+   "cldice": 0.6601,
+   "tprec": 0.4926,
+   "tsens": 1.0,
+   "cc_err": 8,
+   "area_re": 0.4497,
+   "gt_ratio": 0.5952,
+   "hd95_m": 438.4,
+   "assd_m": 93.7
+  },
+  {
+   "case": 3,
+   "id": 1511,
+   "tile": "20241023_50_35_73",
+   "tag": "20241023_50",
+   "category": "拓扑断裂",
+   "note": "连通分量误差 7，clDice 0.575",
+   "iou": 0.8748,
+   "dice": 0.9332,
+   "bf": 0.5649,
+   "cldice": 0.5752,
+   "tprec": 0.4037,
+   "tsens": 1.0,
+   "cc_err": 7,
+   "area_re": 0.1417,
+   "gt_ratio": 0.5957,
+   "hd95_m": 427.8,
+   "assd_m": 101.8
+  },
+  {
+   "case": 4,
+   "id": 1552,
+   "tile": "20241023_50_36_60",
+   "tag": "20241023_50",
+   "category": "拓扑断裂",
+   "note": "连通分量误差 8，clDice 0.696",
+   "iou": 0.8105,
+   "dice": 0.8954,
+   "bf": 0.5379,
+   "cldice": 0.6959,
+   "tprec": 0.5336,
+   "tsens": 1.0,
+   "cc_err": 8,
+   "area_re": 0.228,
+   "gt_ratio": 0.2304,
+   "hd95_m": 903.3,
+   "assd_m": 179.5
+  },
+  {
+   "case": 5,
+   "id": 250,
+   "tile": "20240426_49_34_54",
+   "tag": "20240426_49",
+   "category": "时相中位",
+   "note": "20240426_49 最接近中位 IoU",
+   "iou": 0.9715,
+   "dice": 0.9856,
+   "bf": 0.9311,
+   "cldice": 0.9864,
+   "tprec": 0.9732,
+   "tsens": 1.0,
+   "cc_err": 1,
+   "area_re": 0.0167,
+   "gt_ratio": 0.3072,
+   "hd95_m": 15.0,
+   "assd_m": 3.6
+  },
+  {
+   "case": 6,
+   "id": 426,
+   "tile": "20240426_50_14_111",
+   "tag": "20240426_50",
+   "category": "时相中位",
+   "note": "20240426_50 最接近中位 IoU",
+   "iou": 0.9749,
+   "dice": 0.9873,
+   "bf": 1.0,
+   "cldice": 0.9932,
+   "tprec": 1.0,
+   "tsens": 0.9865,
+   "cc_err": 0,
+   "area_re": 0.0198,
+   "gt_ratio": 0.0158,
+   "hd95_m": 2.5,
+   "assd_m": 0.7
+  },
+  {
+   "case": 7,
+   "id": 948,
+   "tile": "20241023_49_30_82",
+   "tag": "20241023_49",
+   "category": "时相中位",
+   "note": "20241023_49 最接近中位 IoU",
+   "iou": 0.945,
+   "dice": 0.9717,
+   "bf": 0.8843,
+   "cldice": 0.9957,
+   "tprec": 1.0,
+   "tsens": 0.9914,
+   "cc_err": 0,
+   "area_re": 0.041,
+   "gt_ratio": 0.1004,
+   "hd95_m": 24.4,
+   "assd_m": 4.8
+  },
+  {
+   "case": 8,
+   "id": 1273,
+   "tile": "20241023_50_10_110",
+   "tag": "20241023_50",
+   "category": "时相中位",
+   "note": "20241023_50 最接近中位 IoU",
+   "iou": 0.923,
+   "dice": 0.96,
+   "bf": 0.7985,
+   "cldice": 0.926,
+   "tprec": 0.8699,
+   "tsens": 0.9899,
+   "cc_err": 0,
+   "area_re": 0.0671,
+   "gt_ratio": 0.6514,
+   "hd95_m": 150.5,
+   "assd_m": 20.1
+  },
+  {
+   "case": 9,
+   "id": 175,
+   "tile": "20240426_49_32_96",
+   "tag": "20240426_49",
+   "category": "时相最优",
+   "note": "20240426_49 IoU 最高块",
+   "iou": 0.9997,
+   "dice": 0.9999,
+   "bf": 1.0,
+   "cldice": 1.0,
+   "tprec": 1.0,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0003,
+   "gt_ratio": 0.9987,
+   "hd95_m": 0.0,
+   "assd_m": 0.1
+  },
+  {
+   "case": 10,
+   "id": 673,
+   "tile": "20240426_50_36_18",
+   "tag": "20240426_50",
+   "category": "时相最优",
+   "note": "20240426_50 IoU 最高块",
+   "iou": 1.0,
+   "dice": 1.0,
+   "bf": 1.0,
+   "cldice": 1.0,
+   "tprec": 1.0,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0,
+   "gt_ratio": 1.0,
+   "hd95_m": 0.0,
+   "assd_m": 0.0
+  },
+  {
+   "case": 11,
+   "id": 1039,
+   "tile": "20241023_49_32_96",
+   "tag": "20241023_49",
+   "category": "时相最优",
+   "note": "20241023_49 IoU 最高块",
+   "iou": 0.9999,
+   "dice": 1.0,
+   "bf": 1.0,
+   "cldice": 1.0,
+   "tprec": 1.0,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0001,
+   "gt_ratio": 0.9999,
+   "hd95_m": 0.0,
+   "assd_m": 0.0
+  },
+  {
+   "case": 12,
+   "id": 1543,
+   "tile": "20241023_50_36_51",
+   "tag": "20241023_50",
+   "category": "时相最优",
+   "note": "20241023_50 IoU 最高块",
+   "iou": 1.0,
+   "dice": 1.0,
+   "bf": 1.0,
+   "cldice": 1.0,
+   "tprec": 1.0,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0,
+   "gt_ratio": 1.0,
+   "hd95_m": 0.0,
+   "assd_m": 0.0
+  },
+  {
+   "case": 13,
+   "id": 14,
+   "tile": "20240426_49_27_24",
+   "tag": "20240426_49",
+   "category": "时相最差",
+   "note": "20240426_49 非零最低 IoU",
+   "iou": 0.0005,
+   "dice": 0.0009,
+   "bf": 0.0479,
+   "cldice": 0.0,
+   "tprec": 1.0,
+   "tsens": 0.0,
+   "cc_err": 0,
+   "area_re": 0.9995,
+   "gt_ratio": 0.0656,
+   "hd95_m": 609.6,
+   "assd_m": 317.1
+  },
+  {
+   "case": 14,
+   "id": 681,
+   "tile": "20240426_50_36_48",
+   "tag": "20240426_50",
+   "category": "时相最差",
+   "note": "20240426_50 非零最低 IoU",
+   "iou": 0.0045,
+   "dice": 0.009,
+   "bf": 0.1051,
+   "cldice": 0.0,
+   "tprec": 1.0,
+   "tsens": 0.0,
+   "cc_err": 0,
+   "area_re": 0.9955,
+   "gt_ratio": 0.0456,
+   "hd95_m": 384.1,
+   "assd_m": 213.8
+  },
+  {
+   "case": 15,
+   "id": 1053,
+   "tile": "20241023_49_33_11",
+   "tag": "20241023_49",
+   "category": "时相最差",
+   "note": "20241023_49 非零最低 IoU",
+   "iou": 0.0075,
+   "dice": 0.0149,
+   "bf": 0.0494,
+   "cldice": 0.0,
+   "tprec": 0.0,
+   "tsens": 0.9783,
+   "cc_err": 3,
+   "area_re": 132.2543,
+   "gt_ratio": 0.0016,
+   "hd95_m": 796.6,
+   "assd_m": 424.0
+  },
+  {
+   "case": 16,
+   "id": 928,
+   "tile": "20241023_49_30_12",
+   "tag": "20241023_49",
+   "category": "稀疏窄汊",
+   "note": "前景仅 5.5%，IoU 0.327",
+   "iou": 0.327,
+   "dice": 0.4928,
+   "bf": 0.4077,
+   "cldice": 0.5259,
+   "tprec": 0.3794,
+   "tsens": 0.8567,
+   "cc_err": 1,
+   "area_re": 1.4116,
+   "gt_ratio": 0.055,
+   "hd95_m": 612.9,
+   "assd_m": 96.0
+  },
+  {
+   "case": 17,
+   "id": 1099,
+   "tile": "20241023_49_34_113",
+   "tag": "20241023_49",
+   "category": "稀疏窄汊",
+   "note": "前景仅 5.8%，IoU 0.426",
+   "iou": 0.4259,
+   "dice": 0.5974,
+   "bf": 0.3931,
+   "cldice": 0.4385,
+   "tprec": 0.2808,
+   "tsens": 1.0,
+   "cc_err": 1,
+   "area_re": 1.348,
+   "gt_ratio": 0.0576,
+   "hd95_m": 448.8,
+   "assd_m": 146.6
+  },
+  {
+   "case": 18,
+   "id": 1262,
+   "tile": "20241023_49_42_1",
+   "tag": "20241023_49",
+   "category": "稀疏窄汊",
+   "note": "前景仅 5.2%，IoU 0.126",
+   "iou": 0.1256,
+   "dice": 0.2232,
+   "bf": 0.3372,
+   "cldice": 0.269,
+   "tprec": 0.1572,
+   "tsens": 0.9314,
+   "cc_err": 6,
+   "area_re": 6.748,
+   "gt_ratio": 0.0517,
+   "hd95_m": 807.6,
+   "assd_m": 298.1
+  },
+  {
+   "case": 19,
+   "id": 1676,
+   "tile": "20241023_50_38_91",
+   "tag": "20241023_50",
+   "category": "稀疏窄汊",
+   "note": "前景仅 5.5%，IoU 0.297",
+   "iou": 0.2972,
+   "dice": 0.4582,
+   "bf": 0.5457,
+   "cldice": 0.4713,
+   "tprec": 0.3132,
+   "tsens": 0.9517,
+   "cc_err": 1,
+   "area_re": 2.266,
+   "gt_ratio": 0.0547,
+   "hd95_m": 677.9,
+   "assd_m": 171.5
+  },
+  {
+   "case": 20,
+   "id": 667,
+   "tile": "20240426_50_36_101",
+   "tag": "20240426_50",
+   "category": "论文案例",
+   "note": "A 失败 / B 成功",
+   "iou": 0.9929,
+   "dice": 0.9964,
+   "bf": 1.0,
+   "cldice": 0.9991,
+   "tprec": 1.0,
+   "tsens": 0.9982,
+   "cc_err": 0,
+   "area_re": 0.0013,
+   "gt_ratio": 0.3029,
+   "hd95_m": 5.0,
+   "assd_m": 1.1
+  },
+  {
+   "case": 21,
+   "id": 1196,
+   "tile": "20241023_49_36_72",
+   "tag": "20241023_49",
+   "category": "论文案例",
+   "note": "两者皆优",
+   "iou": 0.9961,
+   "dice": 0.9981,
+   "bf": 1.0,
+   "cldice": 0.9972,
+   "tprec": 0.9945,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0019,
+   "gt_ratio": 0.439,
+   "hd95_m": 5.0,
+   "assd_m": 0.7
+  },
+  {
+   "case": 22,
+   "id": 1659,
+   "tile": "20241023_50_38_68",
+   "tag": "20241023_50",
+   "category": "论文案例",
+   "note": "B 漏检误检",
+   "iou": 0.7995,
+   "dice": 0.8886,
+   "bf": 0.618,
+   "cldice": 0.955,
+   "tprec": 0.9139,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.2496,
+   "gt_ratio": 0.2414,
+   "hd95_m": 156.5,
+   "assd_m": 36.5
+  },
+  {
+   "case": 23,
+   "id": 1683,
+   "tile": "20241023_50_38_98",
+   "tag": "20241023_50",
+   "category": "论文案例",
+   "note": "稀疏前景完全失效",
+   "iou": 0.0026,
+   "dice": 0.0051,
+   "bf": 0.0775,
+   "cldice": 0.0165,
+   "tprec": 0.5,
+   "tsens": 0.0084,
+   "cc_err": 3,
+   "area_re": 0.9924,
+   "gt_ratio": 0.0919,
+   "hd95_m": 386.0,
+   "assd_m": 193.1
+  },
+  {
+   "case": 24,
+   "id": 90,
+   "tile": "20240426_49_31_10",
+   "tag": "20240426_49",
+   "category": "跨时相对照",
+   "note": "同位置 4 月 IoU 0.971",
+   "iou": 0.9714,
+   "dice": 0.9855,
+   "bf": 0.8244,
+   "cldice": 0.9782,
+   "tprec": 1.0,
+   "tsens": 0.9574,
+   "cc_err": 0,
+   "area_re": 0.016,
+   "gt_ratio": 0.6441,
+   "hd95_m": 46.1,
+   "assd_m": 7.6
+  },
+  {
+   "case": 25,
+   "id": 331,
+   "tile": "20240426_49_36_66",
+   "tag": "20240426_49",
+   "category": "跨时相对照",
+   "note": "同位置 4 月 IoU 0.991",
+   "iou": 0.9908,
+   "dice": 0.9954,
+   "bf": 1.0,
+   "cldice": 0.9953,
+   "tprec": 0.9906,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0046,
+   "gt_ratio": 0.3635,
+   "hd95_m": 7.0,
+   "assd_m": 1.5
+  },
+  {
+   "case": 26,
+   "id": 562,
+   "tile": "20240426_50_33_42",
+   "tag": "20240426_50",
+   "category": "跨时相对照",
+   "note": "同位置 4 月 IoU 0.978",
+   "iou": 0.9775,
+   "dice": 0.9886,
+   "bf": 0.966,
+   "cldice": 0.9991,
+   "tprec": 0.9983,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0153,
+   "gt_ratio": 0.2161,
+   "hd95_m": 11.2,
+   "assd_m": 2.5
+  },
+  {
+   "case": 27,
+   "id": 563,
+   "tile": "20240426_50_33_43",
+   "tag": "20240426_50",
+   "category": "跨时相对照",
+   "note": "同位置 4 月 IoU 0.987",
+   "iou": 0.9874,
+   "dice": 0.9937,
+   "bf": 0.9979,
+   "cldice": 1.0,
+   "tprec": 1.0,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 0.0049,
+   "gt_ratio": 0.2716,
+   "hd95_m": 7.5,
+   "assd_m": 1.7
+  },
+  {
+   "case": 28,
+   "id": 955,
+   "tile": "20241023_49_31_10",
+   "tag": "20241023_49",
+   "category": "跨时相对照",
+   "note": "同位置 10 月 IoU 0.237（下降 0.734）",
+   "iou": 0.2375,
+   "dice": 0.3838,
+   "bf": 0.3648,
+   "cldice": 0.3416,
+   "tprec": 0.206,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 3.2107,
+   "gt_ratio": 0.1272,
+   "hd95_m": 668.2,
+   "assd_m": 174.7
+  },
+  {
+   "case": 29,
+   "id": 1190,
+   "tile": "20241023_49_36_66",
+   "tag": "20241023_49",
+   "category": "跨时相对照",
+   "note": "同位置 10 月 IoU 0.169（下降 0.822）",
+   "iou": 0.169,
+   "dice": 0.2892,
+   "bf": 0.2278,
+   "cldice": 0.4696,
+   "tprec": 1.0,
+   "tsens": 0.3069,
+   "cc_err": 6,
+   "area_re": 0.831,
+   "gt_ratio": 0.5828,
+   "hd95_m": 458.6,
+   "assd_m": 148.2
+  },
+  {
+   "case": 30,
+   "id": 1419,
+   "tile": "20241023_50_33_42",
+   "tag": "20241023_50",
+   "category": "跨时相对照",
+   "note": "同位置 10 月 IoU 0.274（下降 0.704）",
+   "iou": 0.2736,
+   "dice": 0.4296,
+   "bf": 0.398,
+   "cldice": 0.4571,
+   "tprec": 0.2963,
+   "tsens": 1.0,
+   "cc_err": 1,
+   "area_re": 2.6544,
+   "gt_ratio": 0.1239,
+   "hd95_m": 897.5,
+   "assd_m": 175.8
+  },
+  {
+   "case": 31,
+   "id": 1420,
+   "tile": "20241023_50_33_43",
+   "tag": "20241023_50",
+   "category": "跨时相对照",
+   "note": "同位置 10 月 IoU 0.254（下降 0.733）",
+   "iou": 0.2541,
+   "dice": 0.4053,
+   "bf": 0.3667,
+   "cldice": 0.3279,
+   "tprec": 0.1961,
+   "tsens": 1.0,
+   "cc_err": 0,
+   "area_re": 2.9175,
+   "gt_ratio": 0.1507,
+   "hd95_m": 1105.7,
+   "assd_m": 411.9
+  },
+  {
+   "case": 32,
+   "id": 69,
+   "tile": "20240426_49_30_24",
+   "tag": "20240426_49",
+   "category": "边界退化",
+   "note": "前景 40.8% 但 IoU 0.354，面积误差 64.6%",
+   "iou": 0.3536,
+   "dice": 0.5224,
+   "bf": 0.3679,
+   "cldice": 0.3211,
+   "tprec": 1.0,
+   "tsens": 0.1912,
+   "cc_err": 0,
+   "area_re": 0.6464,
+   "gt_ratio": 0.4077,
+   "hd95_m": 513.0,
+   "assd_m": 177.3
+  },
+  {
+   "case": 33,
+   "id": 887,
+   "tile": "20241023_49_28_18",
+   "tag": "20241023_49",
+   "category": "边界退化",
+   "note": "前景 100.0% 但 IoU 0.377，面积误差 62.3%",
+   "iou": 0.3767,
+   "dice": 0.5472,
+   "bf": 0.5528,
+   "cldice": 0.0,
+   "tprec": 1.0,
+   "tsens": 0.0,
+   "cc_err": 2,
+   "area_re": 0.6233,
+   "gt_ratio": 1.0,
+   "hd95_m": 530.5,
+   "assd_m": 120.4
+  },
+  {
+   "case": 34,
+   "id": 1161,
+   "tile": "20241023_49_35_7",
+   "tag": "20241023_49",
+   "category": "边界退化",
+   "note": "前景 30.9% 但 IoU 0.369，面积误差 171.0%",
+   "iou": 0.369,
+   "dice": 0.5391,
+   "bf": 0.3017,
+   "cldice": 0.2342,
+   "tprec": 0.1326,
+   "tsens": 1.0,
+   "cc_err": 2,
+   "area_re": 1.7099,
+   "gt_ratio": 0.3092,
+   "hd95_m": 852.5,
+   "assd_m": 311.5
+  },
+  {
+   "case": 35,
+   "id": 1571,
+   "tile": "20241023_50_36_8",
+   "tag": "20241023_50",
+   "category": "边界退化",
+   "note": "前景 65.3% 但 IoU 0.381，面积误差 57.9%",
+   "iou": 0.3808,
+   "dice": 0.5516,
+   "bf": 0.277,
+   "cldice": 0.6817,
+   "tprec": 0.9664,
+   "tsens": 0.5266,
+   "cc_err": 6,
+   "area_re": 0.5787,
+   "gt_ratio": 0.653,
+   "hd95_m": 417.5,
+   "assd_m": 133.6
+  },
+  {
+   "case": 36,
+   "id": 1690,
+   "tile": "20241023_50_39_98",
+   "tag": "20241023_50",
+   "category": "边界退化",
+   "note": "前景 79.9% 但 IoU 0.324，面积误差 65.6%",
+   "iou": 0.3238,
+   "dice": 0.4892,
+   "bf": 0.3926,
+   "cldice": 0.1984,
+   "tprec": 0.91,
+   "tsens": 0.1113,
+   "cc_err": 5,
+   "area_re": 0.6557,
+   "gt_ratio": 0.7993,
+   "hd95_m": 541.3,
+   "assd_m": 147.4
+  }
+ ],
+ "geolocation_check": [
+  {
+   "tile": "20240426_49_26_19",
+   "vector": "20240426_49.shp",
+   "iou_vs_training_vector": 0.9978,
+   "gt_area_km2": 0.3691,
+   "vector_area_km2": 0.3691
+  },
+  {
+   "tile": "20240426_50_10_109",
+   "vector": "20240426_50.shp",
+   "iou_vs_training_vector": 0.9993,
+   "gt_area_km2": 1.1887,
+   "vector_area_km2": 1.1887
+  },
+  {
+   "tile": "20241023_49_26_19",
+   "vector": "20241023_49.shp",
+   "iou_vs_training_vector": 0.9979,
+   "gt_area_km2": 0.374,
+   "vector_area_km2": 0.3741
+  },
+  {
+   "tile": "20241023_50_10_109",
+   "vector": "20241023_50.shp",
+   "iou_vs_training_vector": 0.9993,
+   "gt_area_km2": 1.1818,
+   "vector_area_km2": 1.1818
+  }
+ ],
+ "provenance": {
+  "per_tile": "models_cloud/per_image_metrics.npz（1723×12 指标）",
+  "probabilities": "models_cloud/val_probs.npz（B 与 gts 用于本站；A 未采用）",
+  "split": "pack2024_fixed/manifest.json（seed 42）",
+  "curve": "models_cloud/curve_B.csv",
+  "extended": "models_cloud/extended_metrics_v2.json（BF 采用 θ=0.75% 对角线）",
+  "report_table": "models_cloud/paper_tables.md（历史运行，原始输出未全部留存）",
+  "training_vectors": "newdata/{shang,xia}/*/2024*_49|50.shp",
+  "weights": "models_cloud/best_model.pth（175.8 MB，不随站点发布）",
+  "discarded": "早期 results_2024_r50 评估（旧输出目录，1378 块）验证集与训练集重复，指标虚高，已作废；该次运行的任何数字都不作为本站对外指标"
+ },
+ "caveats": [
+  "早期一次评估的验证集与训练集重复，结果虚高，已整份作废；本站只采用 seed 42 按景留出划分的复核结果",
+  "真值是人工矢量标注，本身存在口径差：1 月自动合并与人工岸线校核相差约 8%",
+  "全局 IoU 为像素累加，会被大面积块主导；判断逐块可用性要看单图均值/中位与分布",
+  "边界 F1 采用 θ=0.75% 对角线（5.42 px ≈ 13.5 m）容差，与早期 1 px 口径不可直接比较",
+  "验证只覆盖 4 月与 10 月两期东西两幅，不能外推到汛期或其他河型",
+  "报告表 1 中除 Exp B 外的各行来自历史运行，原始输出未留存，本站未逐一复核",
+  "“同景两版迭代”对照只在 2024 年 1 月西幅成立；其余月份 mask_1_1.gpkg 是东幅而非修订版"
+ ]
+}
